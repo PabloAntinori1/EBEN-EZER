@@ -1,0 +1,333 @@
+33   
+
+                                                         MEGALUX
+
+
+
+                 Sistema para controlar Playa de Estacionamiento
+
+
+
+    1- Funciones Directas del Operador.
+
+
+      B-0   Imprime el valor de CAJA y totales por clase de tarifa
+
+      B-1   Muestra en el display la cantidad de autos en playa.
+      
+      B-2   Muestra en el dispay la hora.
+
+      B-3   Imprime listado total de autos en playa.
+            
+      B-4   Listado de entrada y salida (pedirlo antes de borrar caja Parcial)
+
+      B-5   Caja Parcial EN VISOR
+            + "D"        para IMPRIMIR
+            + "C"        no borra  ......  "D" BORRA
+            
+      B-7   Igual que B-4 pero con letra grande
+     
+     
+     Para realizar estas funciones correctamente el visor de
+
+     la máquina deberá estar en TRES RAYITAS.
+
+     Si el visor de la máquina no estuviera en TRES RAYITAS
+
+     deberá teclearse "C".
+
+
+
+  
+                   Entrada y salida de Vehículos
+                   
+
+       ENTRADA
+       
+       El sistema utiliza unicamente 3 (TRES) nros. de patente.
+
+       Se deberá anteponer el nro. "0" cuando se ingresa un
+
+       vehículo.
+       
+       EJEMPLO de ingreso de la patente "234" a la máquina con
+
+       su correspondiente Ticket:
+
+
+         VISOR               TECLA          FUNCION
+
+
+        - - -                 "0"
+
+           0                  "2"
+
+          02                  "3"
+
+         023                  "4"
+
+       CLASE                  "1"       Tipo de Tarifa
+
+       ENTRA                  "D"       Imprime ticket de Entrada ó
+                              "C"       Cancela la entrada
+
+                              "B"       estadia por adelatado        
+       
+       SALIDA
+       
+       
+       Se deberá anteponer el nro. "1" cuando se saca un
+
+       vehículo.
+
+       EJEMPLO para sacar la patente "234":
+
+
+       VISOR                 TECLA        FUNCION
+
+      - - -                  "1"
+
+          1                  "2"
+
+         12                  "3"
+
+        123                  "4"
+
+       SALE                  "D"     Muestra en display el importe
+
+       3.00                  "D"     Imprime ticket de salida ó
+
+                             "C"     No imprime ticket de salida
+                       
+                             "#"     cancela la salida  
+                                 
+
+
+
+                   FUNCIONES DE AUDITORIA.
+
+
+
+     A estas funciones se puede ingresar unicamente conociendo
+
+     el código (de fábrica 47969405):
+
+
+     "A" + código + "0" + "D" ....Borrado de autos de Playa
+
+     "A" + código + "1" ......... Programación de tarifas.
+
+     "A" + código + "2" + "D" ... Borrado de Caja.
+
+     "A" + código +  5    ....... Listado de entrada y salida    
+     
+     "A" + código + "6" + "D" ... Borrado de Nros. de tickets
+
+     "A" + código + "7"  ........ Programación de código
+
+     "A" + código + "8" ......... Programación de fecha y hora
+
+
+     NOTA:  Para comenzar a utilizar estas funciones el
+
+            visor de la máquina deberá estar en TRES RAYITAS.
+
+            Para programar HORA Y BORRADO DE AUTOS EN PLAYA
+
+            Previamente se deberá hacer un BORRADO DE CAJA.
+
+
+
+
+                     PROGRAMACION DE FECHA Y HORA .
+
+
+
+      VISOR                TECLA              FUNCION
+
+
+      - - -                 "A"
+
+       PASS               "CODIGO"
+
+        A-                  "2"
+
+          
+       borro                "D"         imprime borrado
+  
+         A-                 "8"
+
+      FECHA                "2109"
+
+       HORA                "0830"
+
+       ANIO                 "11"
+
+         A-                 "C"
+
+     - - -
+
+
+                      BORRADO DE CAJA
+
+
+    VISOR                 TECLA           FUNCION
+
+    - - -                  "A"
+
+     PASS               "CODIGO"
+
+       A-                  "2"
+
+     BORRO                 "D"         IMPRIME BORRADO
+
+       A-                  "C"
+
+    - - -
+
+
+    NOTA:  Para programar HORA Y BORRADO DE AUTOS EN PLAYA,
+
+           previamente se deberá hacer un BORRADO DE CAJA.
+
+                
+                
+                
+                PROGRAMACION DE TARIFAS
+
+
+    El Sistema acepta 10 clases de tarifas.
+
+
+    TECLA B             Factura 12 hrs. por adelantado.
+
+    CLASE A             Factura 24 hrs. o más (ingresar cantidad de días) por adelantado                                              
+    
+    CLASE 9             Factura importe ingresado por teclado
+    
+
+   Cálculo del precio a facturar
+   
+
+   Valores programados por cada clase:
+
+             - Duración de la estadía
+
+             - Cantidad de horas que se factura por hora
+
+               antes de cobrar estadía
+
+             - Precio de la hora
+
+             - Precio de los 30 minutos
+
+
+
+  VISOR            TECLA                FUNCION
+
+ - - -              "A"
+
+ PASS             "CODIGO"
+
+ A-                 "1"              Impresión de tarifas
+
+ CL-0                "B"        Opción :"D" avance de clase
+                                        "A" anula clase
+
+TOLER               "05"       Minutos de tolerancia 
+
+TIME              "1500"       A partir de 15 hrs cobra 24$ 
+
+CANT              "0500"       A partir de 5 hrs cobra  15$ 
+
+PESOS1            "0300"       Precio por hora de 3.00$
+
+PESOS2            "0150"       Precio por 30 minutos 1.50$
+
+ESTAD             "1500"       15$ por estadía
+
+ESTAD 24 HRS      "2400"       24$ por estadía 24 hrs 
+
+
+
+CL-1                "B "       PARA C.A.B.A.  1/2 HORA = PESOS2+PESOS2+PESOS1
+
+                               DONDE PESOS2=  PRIMER  FRACCION DESPUES DE LA HORA
+TOLER               "05"             PESOS2=  SEGUNDA FRACCION DESPUES DE LA  HORA 
+                                     PESOS1=  TERCER  FRACCION DESPUES DE LA HORA 
+TIME              "1200"
+
+CANT              "0500"
+
+PESOS1            "0150"
+
+PESOS2            "0150"      Programación de 1/2 estadía a 10$
+
+ESTAD             "1500"
+
+ESTAD 24 HRS      "2400" 
+
+
+
+
+                    FUNCIONES GENERALES  (A + CODIGO + 0)
+
+
+  VISOR                TECLAS             FUNCION
+
+
+  - - -                 "A"
+
+  PASS                "CODIGO"
+
+   A-                   "0"
+    
+   BORRO                 "C"       Opción "D" borrado general
+
+   A-                    "C"
+
+   - - -
+
+                      
+                      
+                      PROGRAMACION DE CODIGO (A + CODIGO + 7)
+
+   
+   El Sistema posee un código para acceder a las funciones de
+   Auditoría que consiste en un nro. de ocho cifras.
+   
+   Ejemplo para ingresar el código "18979999":
+
+
+    VISOR                TECLA             FUNCION
+
+    - - -                 "A"
+
+     PASS                47969405       Código de fábrica
+
+     A-                   "7"
+
+     CODE                "1897"
+
+     1897                "9999"
+
+     9999                 "C"
+
+
+
+   DIAGRAMA DE INGRESO DE AUTOS
+
+
+   
+    0 .......3NROS DE PAT ......... CLASE...... D     
+    7                                     ...... * INGRESO DE AUTO
+    8                               
+    9
+
+                                         ...... B ESTADIA X ADELANTADO 
+
+                                         .. A-01  24 HRS  X ADELANTADO
+
+
+
+ 
